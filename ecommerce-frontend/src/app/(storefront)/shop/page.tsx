@@ -7,6 +7,25 @@ import { ArrowDownUp, SlidersHorizontal } from "lucide-react";
 
 import { ProductCard } from "@/components/product/product-card";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+
+function ProductGridSkeleton() {
+  return (
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {Array.from({ length: 6 }).map((_, index) => (
+        <div
+          key={index}
+          className="space-y-4 rounded-2xl border border-zinc-200 bg-white p-4"
+        >
+          <Skeleton className="aspect-4/3 w-full rounded-xl" />
+          <Skeleton className="h-4 w-24 rounded-full" />
+          <Skeleton className="h-5 w-2/3 rounded-full" />
+          <Skeleton className="h-4 w-full rounded-full" />
+        </div>
+      ))}
+    </div>
+  );
+}
 import { useGetCategoriesQuery } from "@/services/categoryApi";
 import { useGetProductsQuery } from "@/services/productApi";
 
@@ -108,10 +127,13 @@ function ShopContent() {
           </div>
 
           {isError ? <p role="alert" className="mb-4 text-sm text-red-600">Could not load products. Check that the backend is running and try again.</p> : null}
+          {isLoading ? <ProductGridSkeleton /> : null}
           {!isLoading && !isError && products.length === 0 ? <p>No products found for these filters.</p> : null}
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {products.map((product) => <ProductCard key={product.id} product={product} />)}
-          </div>
+          {!isLoading ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {products.map((product) => <ProductCard key={product.id} product={product} />)}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

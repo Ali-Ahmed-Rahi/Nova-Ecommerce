@@ -83,7 +83,7 @@ export default function HomePage() {
               alt="Editorial lifestyle view"
               width={900}
               height={1000}
-              className="h-[420px] w-full rounded-[1.5rem] object-cover"
+              className="h-[320px] w-full rounded-[1.5rem] object-cover sm:h-[360px]"
             />
           </div>
         </div>
@@ -124,11 +124,11 @@ export default function HomePage() {
             },
           ].map(({ icon: Icon, title, copy }) => (
             <Card key={title} className="border-zinc-200 bg-zinc-50">
-              <CardContent className="flex flex-col gap-4 p-6">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-zinc-900 shadow-sm">
-                  <Icon className="h-5 w-5" />
+              <CardContent className="flex h-full flex-col gap-3 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-900 shadow-sm">
+                  <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="text-xl font-medium text-zinc-950">{title}</h3>
+                <h3 className="text-base font-semibold text-zinc-950">{title}</h3>
                 <p className="text-sm leading-6 text-zinc-600">{copy}</p>
               </CardContent>
             </Card>

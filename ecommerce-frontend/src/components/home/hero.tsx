@@ -56,7 +56,7 @@ export function Hero() {
               alt="Premium lifestyle storefront"
               width={900}
               height={1200}
-              className="h-[560px] w-full rounded-[1.5rem] object-cover"
+              className="h-[300px] w-full rounded-[1.5rem] object-cover sm:h-[420px] lg:h-[500px]"
               priority
             />
           </div>
