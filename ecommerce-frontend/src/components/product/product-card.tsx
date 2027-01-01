@@ -40,14 +40,13 @@ export function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <Card className="group overflow-hidden border-zinc-200 bg-white transition hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative aspect-[4/5] overflow-hidden">
-        <Link href={`/products/${product.id}`}>
+    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+      <div className="relative aspect-[4/5] overflow-hidden bg-zinc-100">
+        <Link href={`/products/${product.id}`} className="block h-full w-full">
           <Image
-            src={product.images[0] || "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80"}
+            src={product.images[0]}
             alt={product.name}
             fill
-            sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         </Link>
@@ -70,9 +69,9 @@ export function ProductCard({ product }: { product: Product }) {
         </Button>
       </div>
 
-      <CardContent className="space-y-4 p-4">
-        <div className="flex items-center justify-between">
-          <p className="text-xs uppercase tracking-[0.2em] text-zinc-500">
+      <CardContent className="flex flex-1 flex-col gap-3 p-4 pt-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="truncate text-[11px] uppercase tracking-[0.18em] text-zinc-500">
             {product.brand}
           </p>
           <div className="flex items-center gap-1 text-sm text-zinc-600">
@@ -82,16 +81,18 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         <Link href={`/products/${product.id}`} className="block">
-          <h3 className="text-lg font-medium text-zinc-900">{product.name}</h3>
+          <h3 className="line-clamp-2 text-base font-medium leading-snug text-zinc-900">
+            {product.name}
+          </h3>
         </Link>
 
         <p className="line-clamp-2 text-sm text-zinc-600">
           {product.shortDescription}
         </p>
 
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xl font-semibold text-zinc-950">
+        <div className="mt-auto flex items-end justify-between gap-3 pt-1">
+          <div className="min-w-0">
+            <p className="text-lg font-semibold text-zinc-950">
               ${product.price}
             </p>
             {product.comparePrice ? (
@@ -104,6 +105,7 @@ export function ProductCard({ product }: { product: Product }) {
             type="button"
             variant="outline"
             size="sm"
+            className="shrink-0"
             onClick={handleAddToCart}
             disabled={isLoading}
           >
@@ -112,7 +114,7 @@ export function ProductCard({ product }: { product: Product }) {
           </Button>
         </div>
         {feedback ? (
-          <p role="status" className="text-sm text-zinc-600">
+          <p role="status" className="text-xs text-zinc-600">
             {feedback}
           </p>
         ) : null}

@@ -58,10 +58,10 @@ export default function WishlistPage() {
       {error ? <p role="alert" className="mb-4 text-sm text-red-600">{error}</p> : null}
       {!isLoading && !isError && items.length === 0 ? <p>Your wishlist is empty.</p> : null}
 
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {items.map((item) => (
-          <Card key={item.id} className="overflow-hidden border-zinc-200 bg-white">
-            <div className="relative h-64 overflow-hidden bg-zinc-100">
+          <Card key={item.id} className="flex h-full flex-col overflow-hidden rounded-2xl border-zinc-200 bg-white">
+            <div className="relative aspect-4/3 overflow-hidden bg-zinc-100">
               <Image
                 src={item.image || "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80"}
                 alt={item.productName}
@@ -69,9 +69,11 @@ export default function WishlistPage() {
                 className="object-cover"
               />
             </div>
-            <CardContent className="space-y-4 p-5">
-              <div className="flex items-center justify-between gap-3">
-                <h2 className="text-lg font-medium text-zinc-950">{item.productName}</h2>
+            <CardContent className="flex flex-1 flex-col gap-3 p-4 pt-4">
+              <div className="flex items-start justify-between gap-3">
+                <h2 className="line-clamp-2 text-base font-medium leading-snug text-zinc-950">
+                  {item.productName}
+                </h2>
                 <button
                   type="button"
                   aria-label={`Remove ${item.productName}`}
@@ -82,9 +84,10 @@ export default function WishlistPage() {
                   <Trash2 className="h-4 w-4" />
                 </button>
               </div>
-              <p className="text-xl font-semibold text-zinc-900">${item.price}</p>
+              <p className="mt-auto text-lg font-semibold text-zinc-900">${item.price}</p>
               <Button
                 type="button"
+                size="sm"
                 className="w-full gap-2"
                 disabled={isAdding || isRemoving}
                 onClick={() => void moveToCart(item.productId)}

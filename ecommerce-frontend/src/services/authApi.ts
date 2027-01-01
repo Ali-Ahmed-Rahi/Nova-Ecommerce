@@ -6,12 +6,39 @@ type AuthCredentials = {
   password: string;
 };
 
+export type UserRole = "CUSTOMER" | "MANAGER" | "ADMIN";
+
 type AuthUser = {
   id: string;
   name: string;
   email: string;
-  role: "CUSTOMER" | "MANAGER" | "ADMIN";
+  role: UserRole;
   phone?: string | null;
+};
+
+export type RecentOrder = {
+  id: string;
+  status: string;
+  total: number;
+  createdAt: string;
+  itemCount: number;
+};
+
+export type CurrentUser = {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string | null;
+  role: UserRole;
+  isVerified: boolean;
+  createdAt: string;
+  stats: {
+    orders: number;
+    addresses: number;
+    wishlistItems: number;
+    pendingOrders: number;
+  };
+  recentOrders: RecentOrder[];
 };
 
 export const authApi = api.injectEndpoints({
@@ -22,6 +49,9 @@ export const authApi = api.injectEndpoints({
         method: "POST",
         body,
       }),
+      // The cookie session is now valid: drop any cached (failed) /auth/me
+      // result so the dashboard guard re-fetches instead of bouncing to /login.
+      invalidatesTags: ["CurrentUser"],
     }),
     register: build.mutation<ApiResponse<AuthUser>, { name: string; email: string; password: string }>({
       query: (body) => ({
@@ -37,13 +67,27 @@ export const authApi = api.injectEndpoints({
         body,
       }),
     }),
-    getCurrentUser: build.query<ApiResponse<AuthUser>, void>({
+    logout: build.mutation<ApiResponse<null>, void>({
+      query: () => ({
+        url: "/auth/logout",
+        method: "POST",
+      }),
+      invalidatesTags: ["CurrentUser"],
+    }),
+    getCurrentUser: build.query<ApiResponse<CurrentUser>, void>({
       query: () => ({
         url: "/auth/me",
         method: "GET",
       }),
+      providesTags: ["CurrentUser"],
     }),
   }),
 });
 
-export const { useLoginMutation, useRegisterMutation, useForgotPasswordMutation, useGetCurrentUserQuery } = authApi;
+export const {
+  useLoginMutation,
+  useRegisterMutation,
+  useForgotPasswordMutation,
+  useLogoutMutation,
+  useGetCurrentUserQuery,
+} = authApi;

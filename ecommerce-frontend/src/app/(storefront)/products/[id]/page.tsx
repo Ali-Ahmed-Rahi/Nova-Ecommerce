@@ -100,7 +100,7 @@ export default function ProductDetailPage() {
                 alt={product.name}
                 width={900}
                 height={1000}
-                className="h-[580px] w-full rounded-[1.5rem] object-cover"
+                className="h-[320px] w-full rounded-[1.5rem] object-cover sm:h-[440px] lg:h-[500px]"
               />
             </div>
           </div>

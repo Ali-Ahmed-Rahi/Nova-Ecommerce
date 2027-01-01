@@ -1,19 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { useLoginMutation } from "@/services/authApi";
+import { useGetCurrentUserQuery, useLoginMutation } from "@/services/authApi";
 import { getApiErrorMessage } from "@/services/apiError";
 
 export default function LoginPage() {
   const router = useRouter();
   const [login, { isLoading }] = useLoginMutation();
   const [error, setError] = useState<string | null>(null);
+  // If a session cookie is already valid, skip the form entirely.
+  const { data: session } = useGetCurrentUserQuery();
+  useEffect(() => {
+    const role = session?.data?.role;
+    if (role) {
+      router.replace(role === "ADMIN" || role === "MANAGER" ? "/admin" : "/dashboard");
+    }
+  }, [session?.data?.role, router]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -21,11 +29,12 @@ export default function LoginPage() {
     const formData = new FormData(event.currentTarget);
 
     try {
-      await login({
+      const result = await login({
         email: String(formData.get("email")),
         password: String(formData.get("password")),
       }).unwrap();
-      router.push("/dashboard");
+      const { role } = result.data.user;
+      router.replace(role === "ADMIN" || role === "MANAGER" ? "/admin" : "/dashboard");
     } catch (requestError) {
       setError(getApiErrorMessage(requestError, "Unable to sign in. Please try again."));
     }
